@@ -1,28 +1,28 @@
-# Cumbre · FAQ assistant
+# Cumbre · FAQ chat assistant
 
-Chat assistant that answers from a business FAQ, shows its source and hands over to a person when unsure. It uses BM25 retrieval, not a language model.
+A chat assistant for a climbing gym. It answers from the gym's own FAQ, shows where each answer came from and passes the visitor to a person when it does not know. The wall and holds were modelled and rendered in Blender.
 
-> Concept project: the brand, products and data are fictional.
+> Concept project: the gym and its data are fictional.
 
 ![Preview](docs/preview.jpg)
 
-## Features
+## What is in it
 
-- No API key and no server needed
-- Confidence threshold instead of guessing
-- Answers editable in one JSON file
-- Tests for matching and handover
+- **Retrieval without a model:** BM25 search over `faq.json`, so there is no API key and no running cost
+- **Shows its work:** the source of each answer and how strongly each FAQ entry matched
+- **Hands off** off-topic questions to a contact form (in the demo, nothing is sent)
+- **Rich answers** for prices, opening hours and bookings
+- Topic buttons shaped as climbing holds, and an open or closed indicator
 
 ## Stack
 
-JavaScript · HTML · CSS
+HTML · CSS · JavaScript · Blender (Cycles)
 
 ## Run it
 
 ```bash
-python3 -m http.server 8000
-# open http://localhost:8000
+python3 -m http.server 8000      # then open http://localhost:8000
+node --test tests/search.test.js
 ```
-```bash
-node --test
-```
+
+To render the wall again, see `tools/render.py`.
